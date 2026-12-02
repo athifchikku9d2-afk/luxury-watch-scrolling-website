@@ -1,0 +1,11 @@
+{
+  "name": "luxury-watch-scroll-animation",
+  "version": "1.0.0",
+  "description": "Rolex Cosmograph Daytona - High Performance 240-Frame Canvas Scroll Animation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Antigravity",
+  "license": "MIT"
+}

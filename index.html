@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolex Cosmograph Daytona — 18 ct Gold & Emerald | Interactive Horology</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Non-Blocking Asset Cache Pill (Website opens immediately with scrolling) -->
+  <div id="assetLoaderPill" class="asset-loader-pill" aria-live="polite">
+    <span class="loader-pill-dot"></span>
+    <span id="loaderStatus">STREAMING FRAMES</span>
+    <span id="loaderPercent">0%</span>
+  </div>
+
+  <!-- Noise, Vignette, Ambient Glow Overlays -->
+  <div class="noise-overlay"></div>
+  <div class="vignette-overlay"></div>
+  <div class="ambient-glow"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <a href="#animationSection" class="brand-logo">
+        <svg class="nav-crown" viewBox="0 0 24 18" fill="none">
+          <path d="M12 0L14.7 7L20.5 3.5L18 13H6L3.5 3.5L9.3 7L12 0Z" fill="#D4AF37"/>
+          <rect x="5.5" y="14" width="13" height="2" rx="1" fill="#D4AF37"/>
+        </svg>
+        <span class="brand-name">DAYTONA</span>
+      </a>
+      <span class="nav-divider">|</span>
+      <span class="nav-sub">18 CT GOLD & EMERALD</span>
+    </div>
+
+    <nav class="nav-chapters">
+      <a href="#animationSection" class="nav-btn active">01. 3D Animation</a>
+      <a href="#showcase-legend" class="nav-btn">02. Heritage</a>
+      <a href="#showcase-anatomy" class="nav-btn">03. Exploded Anatomy</a>
+      <a href="#showcase-calibre" class="nav-btn">04. Calibre 4130</a>
+      <a href="#showcase-configurator" class="nav-btn">05. Configurator</a>
+      <a href="#showcase-specs" class="nav-btn">06. Specifications</a>
+    </nav>
+
+    <div class="nav-actions">
+      <!-- Mechanical Ticking Audio Toggle -->
+      <button id="audioToggle" class="nav-action-btn" title="Toggle Mechanical Escapement Sound (Web Audio)">
+        <span class="audio-wave-icon">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="audioLabel">SOUND: OFF</span>
+      </button>
+
+      <!-- Auto Play Mode -->
+      <button id="cinematicToggle" class="nav-action-btn highlight" title="Toggle Cinematic Scroll Autoplay">
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6 3 20 12 6 21 6 3"></polygon>
+        </svg>
+        <span id="cinematicLabel">CINEMATIC</span>
+      </button>
+
+      <!-- Jump To Details Button -->
+      <a href="#showcase-legend" class="nav-cta-btn">VIEW DETAILS ↓</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PHASE 1: SCROLL-DRIVEN 3D WATCH & PINNED POP-UP STORY (FRAMES 1 - 240)
+       ======================================================================== -->
+  <section id="animationSection" class="animation-track">
+    <div class="sticky-canvas-container">
+      <canvas id="watchCanvas"></canvas>
+
+      <!-- Opening Hero Overlay (Visible on load, fades cleanly before 20% scroll — never scrolls off-axis) -->
+      <div id="heroFadeHeader" class="hero-fade-header">
+        <div class="hero-left-intro">
+          <div class="hero-crest">
+            <span class="crest-line"></span>
+            <span class="crest-text">GENÈVE • REF. 116508</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="title-sub">ROLEX OYSTER PERPETUAL</span>
+            <span class="title-main">COSMOGRAPH<br>DAYTONA</span>
+          </h1>
+          <p class="hero-subtext">18 ct Yellow Gold • Sunray Emerald • Calibre 4130</p>
+        </div>
+
+        <div class="hero-scroll-prompt">
+          <div class="mouse-icon">
+            <div class="wheel-dot"></div>
+          </div>
+          <span class="prompt-text">SCROLL TO REVEAL • TEXT POPS UP AT 20%</span>
+        </div>
+      </div>
+
+      <!-- Scroll-Triggered Pinned Story Texts (Pop up starting at 20%, remain stationary — no text scrolling) -->
+      <div class="scroll-story-layer" aria-label="Scroll-triggered horological highlights">
+        <article class="story-popup-card pos-top-left" data-trigger-percent="20">
+          <div class="story-meta">
+            <span class="story-index">01</span>
+            <span class="story-threshold">20% SCROLL</span>
+          </div>
+          <h2 class="story-title">18 ct Foundry Gold &amp; Emerald</h2>
+          <p class="story-body">
+            Cast in Rolex's own Geneva foundry from 750‰ pure gold, paired with a sunray emerald lacquer dial and hand-riveted Chromalight appliqués.
+          </p>
+          <div class="story-spec-pill">40 MM MONOBLOC OYSTER</div>
+        </article>
+
+        <article class="story-popup-card pos-top-right" data-trigger-percent="40">
+          <div class="story-meta">
+            <span class="story-index">02</span>
+            <span class="story-threshold">40% SCROLL</span>
+          </div>
+          <h2 class="story-title">Mohs 9 Sapphire &amp; Tachymeter</h2>
+          <p class="story-body">
+            Scratch-proof synthetic sapphire crystal decouples cleanly from the deeply engraved 400 UPH tachymetric bezel.
+          </p>
+          <div class="story-spec-pill">400 KM/H TACHYMETER SCALE</div>
+        </article>
+
+        <article class="story-popup-card pos-bottom-left" data-trigger-percent="60">
+          <div class="story-meta">
+            <span class="story-index">03</span>
+            <span class="story-threshold">60% SCROLL</span>
+          </div>
+          <h2 class="story-title">Calibre 4130 Perpetual</h2>
+          <p class="story-body">
+            290 micromechanical parts engineered with a column wheel, vertical clutch, and paramagnetic blue Parachrom hairspring.
+          </p>
+          <div class="story-spec-pill">28,800 VPH • 72H RESERVE</div>
+        </article>
+
+        <article class="story-popup-card pos-bottom-right" data-trigger-percent="80">
+          <div class="story-meta">
+            <span class="story-index">04</span>
+            <span class="story-threshold">80% SCROLL</span>
+          </div>
+          <h2 class="story-title">Triplock &amp; Solid Oyster Links</h2>
+          <p class="story-body">
+            Triple-sealed Triplock winding crown safeguards 100 m depth, anchored by solid three-piece gold Oysterlock links.
+          </p>
+          <div class="story-spec-pill">100 M WATERPROOFNESS</div>
+        </article>
+      </div>
+
+      <!-- Minimalist Corner HUD & Interactive Scroll Milestones -->
+      <div class="canvas-floating-hud">
+        <div class="phase-badge-pill">
+          <span class="phase-dot"></span>
+          <span id="phaseLabel">STAGE 01: ASSEMBLED CHRONOGRAPH</span>
+        </div>
+
+        <div class="milestone-rail" aria-label="Scroll progress milestones">
+          <button class="milestone-chip active" data-target-percent="0">0%</button>
+          <button class="milestone-chip" data-target-percent="20">20%</button>
+          <button class="milestone-chip" data-target-percent="40">40%</button>
+          <button class="milestone-chip" data-target-percent="60">60%</button>
+          <button class="milestone-chip" data-target-percent="80">80%</button>
+          <button class="milestone-chip" data-target-percent="100">100%</button>
+        </div>
+
+        <div class="frame-badge-pill">
+          <span id="hudBadgeScroll">SCROLL 0%</span>
+          <span class="pill-divider">•</span>
+          <span id="hudBadgeFrame">FRAME 001 / 240</span>
+          <span class="pill-divider">•</span>
+          <span id="hudBadgeDeconstruct">0% DECONSTRUCTED</span>
+        </div>
+      </div>
+
+      <!-- Compact Bottom Transition Pill (Fades in near 96-100% without obscuring the exploded watch) -->
+      <div id="animCompleteCue" class="anim-complete-cue">
+        <span class="cue-tag">100% DECONSTRUCTION COMPLETE</span>
+        <span class="cue-divider">•</span>
+        <a href="#showcase-legend" class="cue-link">ENTER HOROLOGICAL DOSSIER ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PHASE 2: COMPREHENSIVE LUXURY SHOWCASE & PREMIUM DETAILS
+       ======================================================================== -->
+  <main id="detailsShowcase" class="details-showcase">
+    
+    <!-- SHOWCASE 1: THE LEGEND OF DAYTONA (HERITAGE & RACING PEDIGREE) -->
+    <section id="showcase-legend" class="showcase-section">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="gold-subtitle">CHAPTER 01 • RACING HERITAGE</span>
+          <h2 class="section-display-title">The Chronograph of Champions</h2>
+          <div class="gold-divider-line"></div>
+          <p class="section-lead-text">
+            Introduced in 1963, the Cosmograph Daytona was engineered to meet the extreme demands of professional racing drivers. An icon forever intertwined with speed, endurance, and uncompromising Swiss excellence.
+          </p>
+        </div>
+
+        <div class="legend-cards-grid">
+          <div class="premium-card">
+            <div class="card-icon-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="card-heading">Born for the Circuit</h3>
+            <p class="card-paragraph">
+              Named after the legendary beach and international speedway in Florida, the Daytona allows drivers to measure elapsed time with instantaneous precision down to 1/8 of a second.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-number">400</span>
+              <span class="metric-label">KM/H TACHYMETER SCALE</span>
+            </div>
+          </div>
+
+          <div class="premium-card highlight-border">
+            <div class="card-icon-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="card-heading">18 ct Foundry Gold</h3>
+            <p class="card-paragraph">
+              Rolex casts its gold in its own foundry in Plan-les-Ouates, Geneva. By blending 750‰ of pure gold with proprietary measures of silver and copper, an inimitable radiant hue is born.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-number">750‰</span>
+              <span class="metric-label">PURITY RATIO OF SOLID GOLD</span>
+            </div>
+          </div>
+
+          <div class="premium-card">
+            <div class="card-icon-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 class="card-heading">Hermetic Impermeability</h3>
+            <p class="card-paragraph">
+              The Oyster case is guaranteed waterproof to 100 metres (330 feet). Its monobloc middle case is fitted with the patented Triplock triple waterproofness winding crown.
+            </p>
+            <div class="card-footer-metric">
+              <span class="metric-number">100 M</span>
+              <span class="metric-label">HYDROSTATIC WATER RESISTANCE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE 2: EXPLODED HOROLOGICAL ANATOMY (LAYER-BY-LAYER BREAKDOWN) -->
+    <section id="showcase-anatomy" class="showcase-section bg-gradient-dark">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="gold-subtitle">CHAPTER 02 • DECONSTRUCTED HOROLOGY</span>
+          <h2 class="section-display-title">Exploded Masterpiece Architecture</h2>
+          <div class="gold-divider-line"></div>
+          <p class="section-lead-text">
+            Examining the individual anatomical layers captured throughout the 240-frame sequence. Every component engineered to micron tolerances.
+          </p>
+        </div>
+
+        <div class="anatomy-grid">
+          
+          <!-- Layer 1 -->
+          <div class="anatomy-card" data-frame-jump="95">
+            <div class="anatomy-num">LAYER 01</div>
+            <h3 class="anatomy-title">Synthetic Sapphire Crystal</h3>
+            <p class="anatomy-text">
+              Synthesized by Verneuil flame fusion at 2,050°C. Diamond-cut with Mohs 9 hardness (second only to diamond), with double interior anti-reflective treatment.
+            </p>
+            <div class="anatomy-tags">
+              <span>Mohs 9</span>
+              <span>Anti-Reflective</span>
+              <span>Hermetic Gasket</span>
+            </div>
+            <button class="jump-frame-btn" data-target-frame="95">Inspect in 3D (Frame 095) →</button>
+          </div>
+
+          <!-- Layer 2 -->
+          <div class="anatomy-card" data-frame-jump="115">
+            <div class="anatomy-num">LAYER 02</div>
+            <h3 class="anatomy-title">18 ct Gold Tachymetric Bezel</h3>
+            <p class="anatomy-text">
+              Moulded with deeply engraved numerals and graduations, filled with black lacquer for instantaneous reading of speeds up to 400 kilometres or miles per hour.
+            </p>
+            <div class="anatomy-tags">
+              <span>Solid Gold</span>
+              <span>400 UPH Scale</span>
+              <span>Satin-Polished</span>
+            </div>
+            <button class="jump-frame-btn" data-target-frame="115">Inspect in 3D (Frame 115) →</button>
+          </div>
+
+          <!-- Layer 3 -->
+          <div class="anatomy-card" data-frame-jump="140">
+            <div class="anatomy-num">LAYER 03</div>
+            <h3 class="anatomy-title">Sunray Emerald Lacquer Dial</h3>
+            <p class="anatomy-text">
+              An emerald lacquer dial with sunray circular brushing, snailed champagne chronograph counters, and hand-riveted 18 ct gold appliqués coated with Chromalight.
+            </p>
+            <div class="anatomy-tags">
+              <span>Emerald Sunray</span>
+              <span>Chromalight</span>
+              <span>18K Appliqués</span>
+            </div>
+            <button class="jump-frame-btn" data-target-frame="140">Inspect in 3D (Frame 140) →</button>
+          </div>
+
+          <!-- Layer 4 -->
+          <div class="anatomy-card" data-frame-jump="180">
+            <div class="anatomy-num">LAYER 04</div>
+            <h3 class="anatomy-title">Calibre 4130 Movement</h3>
+            <p class="anatomy-text">
+              Perpetual self-winding mechanical chronograph movement. Column wheel, vertical clutch, blue Parachrom hairspring, and 72 hours of uninterrupted power reserve.
+            </p>
+            <div class="anatomy-tags">
+              <span>28,800 VPH</span>
+              <span>Parachrom</span>
+              <span>72-Hour Reserve</span>
+            </div>
+            <button class="jump-frame-btn" data-target-frame="180">Inspect in 3D (Frame 180) →</button>
+          </div>
+
+          <!-- Layer 5 -->
+          <div class="anatomy-card" data-frame-jump="210">
+            <div class="anatomy-num">LAYER 05</div>
+            <h3 class="anatomy-title">Monobloc Oyster Case</h3>
+            <p class="anatomy-text">
+              Forged from a single block of solid 18 ct gold. Features screw-down Triplock crown with triple hermetic seal and screw-down pushers for water resistance.
+            </p>
+            <div class="anatomy-tags">
+              <span>40 mm Monobloc</span>
+              <span>Triplock System</span>
+              <span>100m Waterproof</span>
+            </div>
+            <button class="jump-frame-btn" data-target-frame="210">Inspect in 3D (Frame 210) →</button>
+          </div>
+
+          <!-- Layer 6 -->
+          <div class="anatomy-card" data-frame-jump="240">
+            <div class="anatomy-num">LAYER 06</div>
+            <h3 class="anatomy-title">Solid Gold Oyster Bracelet</h3>
+            <p class="anatomy-text">
+              Robust three-piece links with polished center links and satin flanks. Equipped with the folding Oysterlock safety clasp and Easylink 5 mm comfort extension.
+            </p>
+            <div class="anatomy-tags">
+              <span>Oysterlock Clasp</span>
+              <span>Easylink 5mm</span>
+              <span>Ceramic Inserts</span>
+            </div>
+            <button class="jump-frame-btn" data-target-frame="240">Inspect in 3D (Frame 240) →</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE 3: CALIBRE 4130 DEEP DIVE (THE MECHANICAL ENGINE) -->
+    <section id="showcase-calibre" class="showcase-section">
+      <div class="section-container">
+        <div class="calibre-hero-split">
+          <div class="calibre-text-col">
+            <span class="gold-subtitle">CHAPTER 03 • THE ENGINE OF TIME</span>
+            <h2 class="section-display-title">Calibre 4130 Perpetual</h2>
+            <p class="calibre-lead">
+              A symphony of 290 micromechanical components. Rolex simplified the chronograph mechanism, liberating precious space to accommodate a larger mainspring barrel and optimize longevity.
+            </p>
+
+            <div class="calibre-tech-list">
+              <div class="tech-item">
+                <div class="tech-icon-bullet">◆</div>
+                <div class="tech-details">
+                  <h4>Column Wheel & Vertical Clutch</h4>
+                  <p>Guarantees instantaneous, buttery-smooth chronograph activation without the slightest jitter or stutter of the seconds hand upon launch.</p>
+                </div>
+              </div>
+
+              <div class="tech-item">
+                <div class="tech-icon-bullet">◆</div>
+                <div class="tech-details">
+                  <h4>Paramagnetic Blue Parachrom Hairspring</h4>
+                  <p>Synthesized from niobium and zirconium alloys, impervious to magnetic interference and up to 10 times more shock-resistant than standard hairsprings.</p>
+                </div>
+              </div>
+
+              <div class="tech-item">
+                <div class="tech-icon-bullet">◆</div>
+                <div class="tech-details">
+                  <h4>High-Performance Paraflex Shock Absorbers</h4>
+                  <p>Exclusive Rolex patented shock absorbers that shield the delicate balance wheel pivot against extreme mechanical impact.</p>
+                </div>
+              </div>
+
+              <div class="tech-item">
+                <div class="tech-icon-bullet">◆</div>
+                <div class="tech-details">
+                  <h4>72-Hour Perpetual Power Autonomy</h4>
+                  <p>Bidirectional self-winding via a 360-degree Perpetual rotor with high-efficiency ceramic ball bearings, sustaining 3 full days of autonomy.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calibre-data-col">
+            <div class="telemetry-display-panel">
+              <div class="panel-header">
+                <span class="panel-title">CALIBRE 4130 TELEMETRY</span>
+                <span class="panel-badge">COSC + ROLEX CERTIFIED</span>
+              </div>
+              <div class="panel-table">
+                <div class="p-row">
+                  <span class="p-key">Total Components</span>
+                  <span class="p-val">290 Parts</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Jewels</span>
+                  <span class="p-val">44 Synthetic Rubies</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Beat Frequency</span>
+                  <span class="p-val">28,800 vph (4 Hz)</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Escapement Ticks</span>
+                  <span class="p-val">8 beats / second</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Chronograph Precision</span>
+                  <span class="p-val">1/8th of a Second</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Accuracy Rating</span>
+                  <span class="p-val">-2 / +2 sec / day</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Rotor Winding</span>
+                  <span class="p-val">Perpetual Bidirectional</span>
+                </div>
+                <div class="p-row">
+                  <span class="p-key">Power Reserve</span>
+                  <span class="p-val">72 Hours (Weekend-Proof)</span>
+                </div>
+              </div>
+              <div class="panel-footer">
+                <span class="cert-seal">SUPERLATIVE CHRONOMETER OFFICIALLY CERTIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE 4: BESPOKE TIMEPIECE ATELIER / CONFIGURATOR -->
+    <section id="showcase-configurator" class="showcase-section bg-gradient-dark">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="gold-subtitle">CHAPTER 04 • BESPOKE COMMISSION</span>
+          <h2 class="section-display-title">Interactive Timepiece Configurator</h2>
+          <div class="gold-divider-line"></div>
+          <p class="section-lead-text">
+            Customize your bespoke Cosmograph Daytona allocation. Select dial lacquer, precious alloy metallurgy, and bracelet craftsmanship.
+          </p>
+        </div>
+
+        <div class="embedded-configurator-box">
+          <div class="config-visual-column">
+            <div class="config-watch-stage">
+              <img id="pageConfigImg" src="frames/ezgif-frame-001.jpg" alt="Configured Daytona">
+              <div id="pageConfigDialTint" class="config-dial-tint"></div>
+            </div>
+            <div class="config-price-summary">
+              <div class="summary-edition" id="pageConfigTitle">Daytona 18 ct Yellow Gold</div>
+              <div class="summary-details" id="pageConfigSubtitle">Sunray Emerald Dial • Oyster 18K Solid Gold</div>
+              <div class="summary-price" id="pageConfigPrice">$41,500 <span class="tax-note">MSRP (Excl. VAT)</span></div>
+            </div>
+          </div>
+
+          <div class="config-options-column">
+            <!-- Dial Finish -->
+            <div class="cfg-group">
+              <label class="cfg-label">DIAL FINISH</label>
+              <div class="cfg-options-grid">
+                <button class="cfg-btn active" data-type="dial" data-dial="emerald" data-tint="none">
+                  <span class="swatch emerald"></span>
+                  <span>Sunray Emerald</span>
+                </button>
+                <button class="cfg-btn" data-type="dial" data-dial="onyx" data-tint="onyx">
+                  <span class="swatch onyx"></span>
+                  <span>Royal Onyx</span>
+                </button>
+                <button class="cfg-btn" data-type="dial" data-dial="ice" data-tint="ice">
+                  <span class="swatch ice"></span>
+                  <span>Glacier Ice Blue</span>
+                </button>
+                <button class="cfg-btn" data-type="dial" data-dial="champagne" data-tint="champagne">
+                  <span class="swatch champagne"></span>
+                  <span>Champagne Sunburst</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Case Alloy -->
+            <div class="cfg-group">
+              <label class="cfg-label">PRECIOUS ALLOY</label>
+              <div class="cfg-options-grid">
+                <button class="cfg-btn active" data-type="alloy" data-alloy="yellow-gold" data-price="41500">
+                  <span class="swatch gold"></span>
+                  <span>18 ct Yellow Gold</span>
+                </button>
+                <button class="cfg-btn" data-type="alloy" data-alloy="everose" data-price="43800">
+                  <span class="swatch rose"></span>
+                  <span>18 ct Everose Gold</span>
+                </button>
+                <button class="cfg-btn" data-type="alloy" data-alloy="platinum" data-price="78500">
+                  <span class="swatch platinum"></span>
+                  <span>950 Platinum</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bracelet -->
+            <div class="cfg-group">
+              <label class="cfg-label">BRACELET ATELIER</label>
+              <div class="cfg-options-grid">
+                <button class="cfg-btn active" data-type="bracelet" data-bracelet="oyster-gold">
+                  <span>Oyster Solid Gold</span>
+                </button>
+                <button class="cfg-btn" data-type="bracelet" data-bracelet="oysterflex">
+                  <span>Oysterflex Elastomer</span>
+                </button>
+                <button class="cfg-btn" data-type="bracelet" data-bracelet="alligator">
+                  <span>Handmade Alligator</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- VIP Concierge Form -->
+            <div class="embedded-inquiry-box">
+              <h5 class="vip-title">REQUEST PRIVATE CLIENT ALLOCATION</h5>
+              <form id="inquiryForm">
+                <div class="input-row">
+                  <input type="text" placeholder="Full Name" required class="luxury-input">
+                  <input type="email" placeholder="Email Address" required class="luxury-input">
+                </div>
+                <div class="input-row">
+                  <input type="tel" placeholder="Telephone / Concierge" class="luxury-input">
+                  <select class="luxury-input">
+                    <option>Geneva Salon (Rue du Rhône)</option>
+                    <option>London (New Bond Street)</option>
+                    <option>New York (Fifth Avenue)</option>
+                    <option>Tokyo (Ginza)</option>
+                    <option>Dubai (The Dubai Mall)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn-gold-primary full-width">COMMISSION ALLOCATION</button>
+                <div id="inquiryFeedback" class="inquiry-feedback" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE 5: COMPLETE TECHNICAL SPECIFICATION MATRIX -->
+    <section id="showcase-specs" class="showcase-section">
+      <div class="section-container">
+        <div class="section-header-center">
+          <span class="gold-subtitle">CHAPTER 05 • TECHNICAL DOSSIER</span>
+          <h2 class="section-display-title">Comprehensive Specifications</h2>
+          <div class="gold-divider-line"></div>
+          <p class="section-lead-text">
+            Complete horological dossier for the Rolex Oyster Perpetual Cosmograph Daytona (Reference 116508).
+          </p>
+        </div>
+
+        <div class="specs-master-grid">
+          
+          <div class="specs-master-col">
+            <h3 class="col-header">CASE & HOUSING</h3>
+            <div class="spec-line">
+              <span class="sl-name">Reference</span>
+              <span class="sl-val">116508-0013</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Diameter</span>
+              <span class="sl-val">40.0 mm</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Thickness</span>
+              <span class="sl-val">12.4 mm</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Material</span>
+              <span class="sl-val">18 ct yellow gold (exclusive Rolex foundry)</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Bezel</span>
+              <span class="sl-val">Fixed 18 ct gold with engraved 400 UPH tachymeter</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Winding Crown</span>
+              <span class="sl-val">Screw-down, Triplock triple waterproofness system</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Crystal</span>
+              <span class="sl-val">Scratch-resistant synthetic sapphire</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Water Resistance</span>
+              <span class="sl-val">Waterproof to 100 metres / 330 feet</span>
+            </div>
+          </div>
+
+          <div class="specs-master-col">
+            <h3 class="col-header">MOVEMENT & OSCILLATOR</h3>
+            <div class="spec-line">
+              <span class="sl-name">Calibre</span>
+              <span class="sl-val">4130, Manufacture Rolex</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Architecture</span>
+              <span class="sl-val">Mechanical chronograph, self-winding</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Precision</span>
+              <span class="sl-val">-2/+2 sec/day, after casing</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Oscillator</span>
+              <span class="sl-val">Paramagnetic blue Parachrom hairspring</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Shock Absorbers</span>
+              <span class="sl-val">High-performance Paraflex</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Winding</span>
+              <span class="sl-val">Bidirectional via Perpetual rotor</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Power Reserve</span>
+              <span class="sl-val">Approximately 72 hours</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Certification</span>
+              <span class="sl-val">Superlative Chronometer (COSC + Rolex)</span>
+            </div>
+          </div>
+
+          <div class="specs-master-col">
+            <h3 class="col-header">DIAL & BRACELET</h3>
+            <div class="spec-line">
+              <span class="sl-name">Dial Colour</span>
+              <span class="sl-val">Bright sunray emerald green lacquer</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Counters</span>
+              <span class="sl-val">Champagne snailed concentric subdials</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Hour Markers</span>
+              <span class="sl-val">18 ct gold appliqués with Chromalight</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Luminescence</span>
+              <span class="sl-val">Chromalight blue glow display</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Bracelet</span>
+              <span class="sl-val">Oyster, flat three-piece solid links</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Bracelet Material</span>
+              <span class="sl-val">18 ct yellow gold with ceramic inserts</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">Clasp</span>
+              <span class="sl-val">Folding Oysterlock with Easylink 5mm extension</span>
+            </div>
+            <div class="spec-line">
+              <span class="sl-name">International Warranty</span>
+              <span class="sl-val">5-Year Rolex Guarantee</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="showcase-footer">
+      <div class="footer-crest">
+        <svg class="footer-crown" viewBox="0 0 24 18" fill="none">
+          <path d="M12 0L14.7 7L20.5 3.5L18 13H6L3.5 3.5L9.3 7L12 0Z" fill="#D4AF37"/>
+          <rect x="5.5" y="14" width="13" height="2" rx="1" fill="#D4AF37"/>
+        </svg>
+        <span class="footer-brand">ROLEX COSMOGRAPH DAYTONA</span>
+      </div>
+      <p class="footer-disclaimer">
+        An interactive digital tribute to fine Swiss horology and the Rolex Cosmograph Daytona. All imagery and trademarks remain property of Montres Rolex S.A.
+      </p>
+      <div class="footer-actions">
+        <a href="#animationSection" class="btn-gold-outline">↑ REPLAY 3D SCROLL ANIMATION</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Interactive Floating HUD Controller (Fixed at bottom) -->
+  <aside class="bottom-hud">
+    <div class="hud-left">
+      <div class="telemetry-box">
+        <span class="tele-label">SCROLL</span>
+        <span id="hudScrollPercent" class="tele-value">0%</span>
+      </div>
+      <div class="telemetry-box">
+        <span class="tele-label">FRAME</span>
+        <span id="hudFrameCounter" class="tele-value">001 / 240</span>
+      </div>
+      <div class="telemetry-box">
+        <span class="tele-label">ROTATION</span>
+        <span id="hudAngle" class="tele-value">000°</span>
+      </div>
+      <div class="telemetry-box">
+        <span class="tele-label">DECONSTRUCTION</span>
+        <span id="hudDeconstruct" class="tele-value">0%</span>
+      </div>
+    </div>
+
+    <!-- Scrubber Slider -->
+    <div class="hud-center">
+      <button id="hudPlayBtn" class="hud-play-btn" title="Play / Pause Frame Scrub">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <polygon id="hudPlayIconPoly" points="8 5 19 12 8 19 8 5"></polygon>
+        </svg>
+      </button>
+
+      <div class="slider-wrapper">
+        <input type="range" id="frameSlider" min="1" max="240" value="1" step="1" aria-label="Animation Frame Scrubber">
+        <div id="sliderFill" class="slider-fill"></div>
+      </div>
+
+      <div class="speed-selector">
+        <button class="speed-btn active" data-speed="1">1X</button>
+        <button class="speed-btn" data-speed="2">2X</button>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="viewFitBtn" class="hud-btn" title="Toggle Aspect Fit / Cinematic Fill">
+        <span id="viewFitText">VIEW: CONTAIN</span>
+      </button>
+      <button id="replayAnimBtn" class="hud-btn" title="Replay Animation from Start">
+        REPLAY ↑
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
