@@ -4,7 +4,8 @@
   "description": "Rolex Cosmograph Daytona - High Performance 240-Frame Canvas Scroll Animation",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "echo Static site ready"
   },
   "author": "Antigravity",
   "license": "MIT"
